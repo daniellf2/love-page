@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Especial ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{min-height:100vh;overflow:hidden;background:linear-gradient(180deg,#ff3c68,#ff164f);display:flex;justify-content:center;align-items:center}
+.card{width:92%;max-width:430px;background:#fff;border-radius:30px;padding:28px;text-align:center;position:relative;z-index:10;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.page{display:none}.active{display:block}
+h1{color:#ff2e63;font-size:28px;margin-bottom:10px}
+.sub{color:#666;margin-bottom:20px}
+.btn{border:none;border-radius:50px;padding:14px 24px;font-weight:600;cursor:pointer}
+.primary{background:#ff2e63;color:#fff}
+.secondary{background:#999;color:#fff}
+.big-btn{width:100%;margin-top:18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{border:2px solid #ffd0db;padding:14px;border-radius:15px;cursor:pointer}
+.selected{background:#ff2e63;color:#fff;border-color:#ff2e63}
+input{width:100%;padding:14px;border-radius:15px;border:2px solid #ffd0db;margin:10px 0}
+.botoes-inicio{position:relative;height:100px}
+#sim{position:absolute;left:0}
+#nao{position:absolute;right:0}
+.resultado{background:#fff0f4;padding:15px;border-radius:18px;text-align:left}
+.resultado p{margin:8px 0}
+.heart{position:absolute;color:rgba(255,255,255,.25);pointer-events:none;animation:subir linear infinite}
+@keyframes subir{from{transform:translateY(120vh)}to{transform:translateY(-120px)}}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div class="page active" id="p1">
+<h1>❤️ VOCÊ ACEITARIA IR A UM DATE COMIGO? ❤️</h1>
+<div class="botoes-inicio">
+<button id="sim" class="btn primary">SIM ❤️</button>
+<button id="nao" class="btn secondary">NÃO 💔</button>
+</div>
+</div>
+
+<div class="page" id="p2">
+<h1>VOCÊ DISSE SIM? 😳</h1>
+<p class="sub">Achei que você fosse dizer não.</p>
+<button class="btn primary big-btn" onclick="irPara(3)">Próximo ❤️</button>
+</div>
+
+<div class="page" id="p3">
+<h1>QUANDO VOCÊ ESTÁ LIVRE?</h1>
+<input type="date" id="data">
+<input type="time" id="hora">
+<button class="btn primary big-btn" onclick="salvarData()">Selecionar Data ❤️</button>
+</div>
+
+<div class="page" id="p4">
+<h1>O QUE TÁ AFIM?</h1>
+<div class="options">
+<div class="option comida">🍔 Hambúrguer</div>
+<div class="option comida">🍣 Sushi</div>
+<div class="option comida">🍝 Massas</div>
+<div class="option comida">🍕 Pizza</div>
+<div class="option comida">☕ Café</div>
+</div>
+<button id="btnComida" class="btn secondary big-btn">Escolhe primeiro</button>
+</div>
+
+<div class="page" id="p5">
+<h1>QUAL É A VIBE?</h1>
+<p class="sub">Selecione a atividade ideal</p>
+<div class="options">
+<div class="option vibe">🚶 Caminhada</div>
+<div class="option vibe">🎬 Cinema</div>
+<div class="option vibe">💃 Dança</div>
+<div class="option vibe">🌳 Parque</div>
+<div class="option vibe">🏖️ Praia</div>
+<div class="option vibe">⚽ Esportes</div>
+</div>
+<button id="btnVibe" class="btn secondary big-btn">Escolhe primeiro</button>
+</div>
+
+<div class="page" id="p6">
+<h1>❤️ TÔ CONTIGO GATINHA ❤️</h1>
+<p class="sub">Fique pronta que eu vou te buscar.</p>
+<div class="resultado">
+<p id="resData"></p>
+<p id="resHora"></p>
+<p id="resComida"></p>
+<p id="resVibe"></p>
+</div>
+<button id="whatsappBtn" class="btn primary big-btn">Enviar para o mozão ❤️</button>
+</div>
+
+</div>
+
+<script>
+for(let i=0;i<40;i++){
+ let h=document.createElement('div');
+ h.className='heart';h.innerHTML='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*25)+'px';
+ h.style.animationDuration=(5+Math.random()*8)+'s';
+ document.body.appendChild(h);
+}
+
+function irPara(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+}
+
+document.getElementById('sim').onclick=()=>irPara(2);
+
+const nao=document.getElementById('nao');
+function fugir(){
+ nao.style.left=Math.random()*250+'px';
+ nao.style.top=Math.random()*60+'px';
+}
+nao.addEventListener('mouseover',fugir);
+nao.addEventListener('touchstart',fugir);
+
+let escolhaData="",escolhaHora="",escolhaComida="",escolhaVibe="";
+
+function salvarData(){
+ let data=document.getElementById('data').value;
+ let hora=document.getElementById('hora').value;
+ if(!data||!hora){alert('Escolha uma data e horário ❤️');return;}
+ const p=data.split('-');
+ escolhaData=`${p[2]}/${p[1]}/${p[0]}`;
+ escolhaHora=hora;
+ irPara(4);
+}
+
+document.querySelectorAll('.comida').forEach(item=>{
+ item.onclick=()=>{
+ document.querySelectorAll('.comida').forEach(i=>i.classList.remove('selected'));
+ item.classList.add('selected');
+ escolhaComida=item.innerText;
+ btnComida.textContent='Bora ❤️';
+ btnComida.className='btn primary big-btn';
+ }
+});
+
+btnComida.onclick=()=>{if(escolhaComida) irPara(5);}
+
+document.querySelectorAll('.vibe').forEach(item=>{
+ item.onclick=()=>{
+ document.querySelectorAll('.vibe').forEach(i=>i.classList.remove('selected'));
+ item.classList.add('selected');
+ escolhaVibe=item.innerText;
+ btnVibe.textContent='Bora ❤️';
+ btnVibe.className='btn primary big-btn';
+ }
+});
+
+btnVibe.onclick=()=>{
+ if(!escolhaVibe) return;
+
+ resData.innerHTML='📅 Data: <b>'+escolhaData+'</b>';
+ resHora.innerHTML='🕒 Horário: <b>'+escolhaHora+'</b>';
+ resComida.innerHTML='🍽️ Comida: <b>'+escolhaComida+'</b>';
+ resVibe.innerHTML='✨ Vibe: <b>'+escolhaVibe+'</b>';
+
+ const msg=`❤️ NOSSO DATE ESTÁ MARCADO ❤️
+
+📅 Data: ${escolhaData}
+🕒 Horário: ${escolhaHora}
+🍽️ Comida: ${escolhaComida}
+✨ Vibe: ${escolhaVibe}
+
+💖 Mal posso esperar para te ver!`;
+
+ document.getElementById('whatsappBtn').onclick=()=>{
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ };
+
+ irPara(6);
+}
+</script>
+</body>
+</html>
